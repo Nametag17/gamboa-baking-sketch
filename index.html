@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gamboa Baking Co. · Panadería artesanal, pizza a la leña y bar en Ciudad del Saber</title>
+<meta name="description" content="Panadería artesanal nacida en un garaje de Gamboa. Pan de masa madre, croissants, pizza a la leña y bar en Ciudad del Saber, Clayton. Ordena para recoger o delivery, y reserva tu mesa.">
+<!-- Review build: remove noindex at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://gamboabakingco.com/">
+<link rel="alternate" hreflang="es" href="https://gamboabakingco.com/">
+<link rel="alternate" hreflang="en" href="https://gamboabakingco.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://gamboabakingco.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gamboa Baking Co.">
+<meta property="og:locale" content="es_PA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Gamboa Baking Co. · Panadería artesanal en Ciudad del Saber">
+<meta property="og:description" content="Nacimos en un garaje en Gamboa. Hoy horneamos en Ciudad del Saber: masa madre, croissants, pizza a la leña y bar.">
+<meta property="og:url" content="https://gamboabakingco.com/">
+<meta property="og:image" content="https://gamboabakingco.com/assets/img/oven-team-1100.webp">
+<meta name="theme-color" content="#EEEDE9">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>
+  // Evening theme before first paint: ?modo= wins, then this visit's switch, then Panamá time (UTC-5).
+  // The owner sets EVENING_FROM in the admin. ?hora=HH:MM previews another time (review only).
+  (function () {
+    var EVENING_FROM = 17, MORNING_FROM = 5;
+    var p = new URLSearchParams(location.search), q = p.get('modo');
+    var s = null;
+    try { s = sessionStorage.getItem('gbc-modo'); } catch (e) {}
+    var f = /^(\d{1,2})/.exec(p.get('hora') || '');
+    var h = f ? +f[1] : new Date(Date.now() - 5 * 3600e3).getUTCHours();
+    var night = q ? q === 'noche' : s ? s === 'noche' : (h >= EVENING_FROM || h < MORNING_FROM);
+    if (night) document.documentElement.classList.add('night');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@400..600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Gamboa Baking Co.",
+  "description": "Panadería artesanal con pizza a la leña y bar, nacida en un garaje de Gamboa.",
+  "url": "https://gamboabakingco.com/",
+  "image": "https://gamboabakingco.com/assets/img/oven-team-1100.webp",
+  "logo": "https://gamboabakingco.com/assets/img/seal-ink.png",
+  "telephone": "+507 6987-5159",
+  "priceRange": "$$",
+  "servesCuisine": ["Panadería", "Pizza", "Café", "Desayunos"],
+  "acceptsReservations": true,
+  "hasMenu": "https://gamboabakingco.com/menu",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C. Jorge Gil, Edificio 215",
+    "addressLocality": "Ciudad del Saber, Clayton",
+    "addressRegion": "Panamá",
+    "addressCountry": "PA"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 9.0032267, "longitude": -79.5840879 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "07:00", "closes": "23:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/gamboabakingco/"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gamboa Baking Co., inicio">
+    <img class="wm day-only" src="assets/img/wordmark-ink.png" alt="" width="1400" height="247">
+    <img class="wm night-only" src="assets/img/wordmark-bone.png" alt="" width="1400" height="247">
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#menu">Menú</a>
+    <a href="#ordenar">Ordenar</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#catering">Catering</a>
+    <a href="#historia">Historia</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <div class="end">
+    <button class="mode" type="button" aria-pressed="false" data-mode-switch>
+      <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+      <span class="mode-label">Noche</span>
+    </button>
+    <p class="lang"><a href="./" lang="es" hreflang="es" aria-current="page">ES</a><span aria-hidden="true">/</span><a href="en/" lang="en" hreflang="en">EN</a></p>
+    <a class="btn btn-solid btn-sm" href="#ordenar">Ordenar</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="historia" aria-labelledby="hero-t-day">
+    <div class="hero-copy">
+      <div class="day-only">
+        <h1 id="hero-t-day">Nacimos en un garaje <em>en Gamboa.</em></h1>
+        <p class="lede">Empezamos horneando para nuestra comunidad en un pequeño garaje del pueblo de Gamboa. Desde entonces crecimos y nos fuimos a la ciudad, pero el principio sigue igual: nos encanta alimentar a quienes nos rodean.</p>
+        <ol class="route" aria-label="De Gamboa a Ciudad del Saber">
+          <li><b>Gamboa</b><span>El garaje</span></li>
+          <li class="is-now"><b>Ciudad del Saber</b><span>Hoy</span></li>
+          <li class="is-next"><b>El Cangrejo</b><span>Muy pronto</span></li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-solid" href="#ordenar">Ordenar ahora</a>
+          <a class="btn btn-line" href="#reservar">Reservar mesa</a>
+        </div>
+      </div>
+      <div class="night-only">
+        <h1 id="hero-t-night">Esta noche, <em>pizza y cócteles.</em></h1>
+        <p class="lede">Pizza del horno de leña, cócteles de la casa como la Gamboarita y el Jungle Spritz, y cerveza de barril de Cervecería 3 Gatos. Viernes y sábado, hasta las 11:00 p.m.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#reservar">Reservar para hoy</a>
+          <a class="btn btn-line" href="#ordenar">Ordenar pizza</a>
+        </div>
+      </div>
+      <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Abierto todos los días desde las 7:00 a.m.</span></p>
+    </div>
+
+    <div class="hero-art">
+      <figure class="arch">
+        <img class="day-only" src="assets/img/garage-1400.webp" srcset="assets/img/garage-760.webp 760w, assets/img/garage-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 540px" width="1400" height="1050" alt="El garaje original en Gamboa: una persona sentada en el piso de baldosas pintadas a mano, con los hornos al fondo" fetchpriority="high">
+        <img class="night-only" src="assets/img/pizza-pull-750.webp" width="750" height="1125" alt="Una porción de pizza a la leña con prosciutto y arúgula" loading="lazy">
+        <figcaption class="tag tag-arch"><span class="day-only">Gamboa · el garaje</span><span class="night-only">Del horno de leña</span></figcaption>
+      </figure>
+      <figure class="inset">
+        <img class="day-only" src="assets/img/storefront-640.webp" width="640" height="960" alt="La fachada de Gamboa Baking Co. en Ciudad del Saber" loading="lazy">
+        <img class="night-only" src="assets/img/cocktails-640.webp" width="640" height="960" alt="Dos cócteles de la casa con fruta fresca" loading="lazy">
+        <figcaption class="tag"><span class="day-only">Ciudad del Saber · hoy</span><span class="night-only">Cócteles de la casa</span></figcaption>
+      </figure>
+      <img class="seal day-only" src="assets/img/seal-ink.png" width="360" height="363" alt="">
+      <img class="seal night-only" src="assets/img/seal-bone.png" width="360" height="363" alt="">
+    </div>
+  </section>
+
+  <nav class="rail" aria-label="Accesos rápidos">
+    <a href="#menu"><img class="day-only" src="assets/img/glyph-sun-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-sun-ink.png" alt="" width="64" height="64"><span><b>Menú</b><small class="day-only">Desayunos, panes y repostería</small><small class="night-only">Pizzas, cócteles y vino</small></span></a>
+    <a href="#ordenar"><img class="day-only" src="assets/img/glyph-bird-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-bird-ink.png" alt="" width="64" height="64"><span><b>Ordenar</b><small>Para recoger o delivery</small></span></a>
+    <a href="#reservar"><img class="day-only" src="assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><span><b>Reservar</b><small>Mesas cada 30 minutos</small></span></a>
+    <a href="#visitanos"><img class="day-only" src="assets/img/glyph-hut-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-hut-ink.png" alt="" width="64" height="64"><span><b>Visítanos</b><small>Edificio 215, Ciudad del Saber</small></span></a>
+  </nav>
+  <div class="chev" aria-hidden="true"></div>
+
+  <section class="craft" aria-labelledby="craft-t">
+    <figure class="craft-photo">
+      <img src="assets/img/oven-team-1100.webp" srcset="assets/img/oven-team-640.webp 640w, assets/img/oven-team-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 46vw" width="1100" height="1650" alt="El equipo de Gamboa frente al horno de leña de mosaico negro, con una bandeja de repostería" loading="lazy">
+    </figure>
+    <div class="craft-copy">
+      <h2 id="craft-t">Paciencia y oficio, <em>de madrugada.</em></h2>
+      <p class="big-p">Nuestras masas llevan prefermentos artesanales como masa madre, biga y poolish, con fermentaciones largas. El equipo trabaja de madrugada para que todo salga del horno a tiempo.</p>
+      <p>Brian Winzenried se formó en el French Culinary Institute, horneó en Nueva York y llevó durante doce años la panadería de su familia en Madison, Wisconsin. De ahí viene el Hot ’n’ Spicy Cheesebread, una receta de familia.</p>
+      <p>En el centro está el horno de leña: un domo de mosaico negro con el nombre de la casa. De ahí salen las pizzas desde las 11:30 a.m.</p>
+      <ul class="facts" aria-label="Lo que usamos">
+        <li>Masa madre</li>
+        <li>Harina sin bromatos</li>
+        <li>Huevos de pastoreo</li>
+      </ul>
+      <img class="engraving day-only" src="assets/img/eng-croissant-ink.png" width="480" height="280" alt="" loading="lazy">
+      <img class="engraving night-only" src="assets/img/eng-croissant-bone.png" width="480" height="280" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-t">
+    <div class="sec-head">
+      <h2 id="menu-t"><span class="day-only">Los favoritos <em>de la casa.</em></span><span class="night-only">Del horno de leña <em>y la barra.</em></span></h2>
+      <p class="day-only">Los que más aparecen en las reseñas: el rollo de canela, los croissants y el cheesebread picante. El menú cambia cada semana.</p>
+      <p class="night-only">La pizza de hongos es de las que más se nombran en las reseñas. Los cócteles se sirven en la barra, y el pan de mañana lo pre-ordenas desde hoy.</p>
+    </div>
+    <ul class="favs day-only">
+      <li class="fav">
+        <img src="assets/img/cinnamon-485.webp" width="485" height="640" alt="Rollos de canela recién horneados" loading="lazy">
+        <div class="fav-t"><h3>Rollo de Canela</h3><p class="en" lang="en">Cinnamon Roll</p><p class="price">$4.82</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Rollo de Canela al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+      <li class="fav">
+        <img src="assets/img/croissants-760.webp" width="760" height="1140" alt="Croissants de mantequilla dorados" loading="lazy">
+        <div class="fav-t"><h3>Croissant de Mantequilla</h3><p class="en" lang="en">Butter Croissant</p><p class="price">$4.23</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Croissant de Mantequilla al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+      <li class="fav">
+        <img src="assets/img/danish-750.webp" width="750" height="1125" alt="Danesas de queso crema y frambuesas en una bandeja" loading="lazy">
+        <div class="fav-t"><h3>Danesa de Queso Crema y Frambuesas</h3><p class="en" lang="en">Raspberry Cream Cheese Danish</p><p class="price">$5.08</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Danesa de Queso Crema y Frambuesas al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+      <li class="fav">
+        <img src="assets/img/latte-750.webp" width="750" height="1100" alt="Un latte con arte en la espuma" loading="lazy">
+        <div class="fav-t"><h3>Latte</h3><p class="price">$4.82</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Latte al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+    </ul>
+    <ul class="favs night-only">
+      <li class="fav">
+        <img src="assets/img/pizza-hongos-750.webp" width="750" height="1125" alt="Manos tomando porciones de una pizza con hongos salteados" loading="lazy">
+        <div class="fav-t"><h3>Especial con Hongos</h3><p class="desc">Salsa tartufata, grana padano, hongos salteados y ajo confitado</p><p class="price">$18.14</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Especial con Hongos al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+      <li class="fav">
+        <img src="assets/img/pizza-prosciutto-750.webp" width="750" height="1125" alt="Una porción de pizza con prosciutto, tomate cherry y arúgula" loading="lazy">
+        <div class="fav-t"><h3>Prosciutto &amp; Arúgula</h3><p class="desc">Prosciutto curado, tomate cherry, grana padano y arúgula</p><p class="price">$19.21</p></div>
+        <a class="add" href="#ordenar" aria-label="Agregar Prosciutto &amp; Arúgula al pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </li>
+      <li class="fav">
+        <img src="assets/img/spritz-750.webp" width="750" height="1125" alt="Alguien sostiene un spritz naranja sobre una mesa de terrazo" loading="lazy">
+        <div class="fav-t"><h3>Jungle Spritz</h3><p class="desc" lang="en">Aperol Spritz</p><p class="price at-bar">En la barra</p></div>
+      </li>
+      <li class="fav">
+        <img src="assets/img/gamboarita-750.webp" width="750" height="1125" alt="Un cóctel con borde de sal y una rodaja de limón deshidratada" loading="lazy">
+        <div class="fav-t"><h3>Gamboarita</h3><p class="desc" lang="en">Spicy Margarita</p><p class="price at-bar">En la barra</p></div>
+      </li>
+    </ul>
+
+    <div class="lists">
+      <div class="list-col list-panes">
+        <h3 class="list-h">Panes <small class="night-only">pre-ordena para mañana</small></h3>
+        <ul class="rows">
+          <li><span class="n">Hot ’n’ Spicy Cheesebread</span><span class="p">$14.98</span></li>
+          <li><span class="n">Masa Madre <i lang="en">Sourdough</i></span><span class="p">$8.56</span></li>
+          <li><span class="n">Baguette Francés <i lang="en">French Baguette</i></span><span class="p">$5.30</span></li>
+          <li><span class="n">Multigrano <i lang="en">Multigrain</i></span><span class="p">$9.58</span></li>
+        </ul>
+      </div>
+      <div class="list-col day-only">
+        <h3 class="list-h">Repostería</h3>
+        <ul class="rows">
+          <li><span class="n">Kouign-Amann</span><span class="p">$5.30</span></li>
+          <li><span class="n">Babka de Chocolate <i lang="en">Chocolate Babka</i></span><span class="p">$5.30</span></li>
+          <li><span class="n">Morning Bun</span><span class="p">$5.08</span></li>
+          <li><span class="n">Pain au Chocolat</span><span class="p">$5.08</span></li>
+        </ul>
+      </div>
+      <div class="list-col day-only">
+        <h3 class="list-h">Pizzas a la leña <small>desde las 11:30 a.m.</small></h3>
+        <ul class="rows">
+          <li><span class="n">Margarita</span><span class="p">$14.93</span></li>
+          <li><span class="n">Especial con Hongos</span><span class="p">$18.14</span></li>
+          <li><span class="n">Prosciutto &amp; Arúgula</span><span class="p">$19.21</span></li>
+          <li><span class="n">Mortadela y Pesto</span><span class="p">$19.26</span></li>
+        </ul>
+      </div>
+      <div class="list-col night-only">
+        <h3 class="list-h">Más pizzas a la leña</h3>
+        <ul class="rows">
+          <li><span class="n">Margarita</span><span class="p">$14.93</span></li>
+          <li><span class="n">Pepperoni</span><span class="p">$16.59</span></li>
+          <li><span class="n">Stracciatella y Chorizo</span><span class="p">$19.21</span></li>
+          <li><span class="n">Mortadela y Pesto</span><span class="p">$19.26</span></li>
+        </ul>
+      </div>
+      <div class="list-col night-only">
+        <h3 class="list-h">En la barra</h3>
+        <ul class="rows">
+          <li><span class="n">Moscow Mule <i>Vodka, jengibre y un toque de mango</i></span></li>
+          <li><span class="n">Espresso Martini</span></li>
+          <li><span class="n">Cerveza de barril <i>Lady Buzz y Der Stubentiger, de Cervecería 3 Gatos</i></span></li>
+          <li><span class="n">Vino por copa o botella <i>Albariño, Verdejo y Crianza</i></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <p>Precios con ITBMS incluido.</p>
+      <a class="btn btn-line" href="#menu">Ver el menú completo</a>
+    </div>
+  </section>
+
+  <section class="season" aria-labelledby="season-t">
+    <img class="season-photo" src="assets/img/gingerbread-512.webp" width="512" height="315" alt="El cake de gingerbread de diciembre, con merengue tostado y galletas de jengibre" loading="lazy">
+    <div class="season-copy">
+      <h2 id="season-t">Cake&nbsp;del&nbsp;Mes: <em>Gingerbread.</em></h2>
+      <p>Nuestro cake de diciembre, solo este mes. También de temporada: la rosca navideña, que puedes pre-ordenar hasta con siete días de anticipación.</p>
+      <div class="actions">
+        <a class="btn btn-bone" href="#ordenar">Ordenar</a>
+        <a class="btn btn-line-bone" href="#ordenar">Pre-ordenar la rosca</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="ordenar" aria-labelledby="order-t">
+    <div class="sec-head">
+      <h2 id="order-t">Ordena para recoger <em>o a domicilio.</em></h2>
+      <p>Sin cuenta y sin filas: tu nombre y tu WhatsApp bastan.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Elige</b><span>Del menú de hoy, con fotos de los favoritos.</span></li>
+      <li><b>Escoge la hora</b><span>Recoges en el mostrador o te lo llevamos dentro de nuestra zona, con tarifa fija.</span></li>
+      <li><b>Paga</b><span>Con Yappy o con tarjeta: Visa, Mastercard o Clave.</span></li>
+      <li><b>Te avisamos</b><span>Por WhatsApp, cuando tu pedido esté listo.</span></li>
+    </ol>
+    <div class="slots-box">
+      <div class="slots-head">
+        <h3 data-slots-title>Próximas horas para recoger</h3>
+        <p>Cada franja de 15 minutos tiene cupo, para que tu pedido salga a tiempo. Pre-órdenes hasta con siete días.</p>
+      </div>
+      <ul class="slots" data-slots>
+        <li><a href="#ordenar">10:30 a.m.</a></li>
+        <li><a href="#ordenar">10:45 a.m.</a></li>
+        <li><a href="#ordenar">11:00 a.m.</a></li>
+        <li><a href="#ordenar">11:15 a.m.</a></li>
+      </ul>
+      <a class="btn btn-solid" href="#ordenar">Empezar pedido</a>
+    </div>
+  </section>
+
+  <section class="table-cater" aria-label="Reservas y catering">
+    <div class="reserve" id="reservar">
+      <h2>Reserva <em>tu mesa.</em></h2>
+      <dl class="terms">
+        <div><dt>Horarios</dt><dd>Cada 30 minutos, todos los días, desde las 7:00 a.m.</dd></div>
+        <div><dt>Dónde</dt><dd>Adentro, con aire acondicionado, o afuera, en las mesas de picnic.</dd></div>
+        <div><dt>Grupos</dt><dd>De cuatro o más: un depósito reembolsable de $10 por persona, que pagas con Yappy o tarjeta al reservar.</dd></div>
+      </dl>
+      <a class="btn btn-inv" href="#reservar">Reservar</a>
+    </div>
+    <div class="cater" id="catering">
+      <img src="assets/img/boxes-1100.webp" width="1100" height="797" alt="Cajas de catering de Gamboa con croissants, danesas y rollos de canela" loading="lazy">
+      <div class="cater-copy">
+        <h2>Catering, <em>por docena.</em></h2>
+        <p>Repostería en tamaño cóctel: croissants, danesas, rollos de canela, galletas, mini sándwiches y bocados de salmón ahumado, con estación de café y jugos.</p>
+        <p class="note">Pide con tres días de anticipación. Recoges de lunes a sábado, de 7:30 a.m. a 6:00 p.m.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#catering">Pedir catering</a>
+          <a class="btn btn-line" href="#catering">Cotizar un evento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visitanos" aria-labelledby="visit-t">
+    <div class="visit-copy">
+      <h2 id="visit-t">Visítanos <em>en Ciudad del Saber.</em></h2>
+      <div class="visit-grid">
+        <div>
+          <h3 class="list-h">Dirección</h3>
+          <address>C. Jorge Gil, Edificio 215<br>Ciudad del Saber, Clayton<br>Panamá</address>
+          <a class="link" href="https://www.google.com/maps/place/Gamboa+Baking+Company/@9.0032267,-79.5840879,17z" rel="noopener">Cómo llegar</a>
+        </div>
+        <div>
+          <h3 class="list-h">Horario</h3>
+          <dl class="hours">
+            <div data-days="0,1,2,3,4"><dt>Domingo a jueves</dt><dd>7:00 a.m. – 9:00 p.m.</dd></div>
+            <div data-days="5,6"><dt>Viernes y sábado</dt><dd>7:00 a.m. – 11:00 p.m.</dd></div>
+          </dl>
+          <p class="small">Desayuno hasta las 12:00 m.d., y hasta las 2:00 p.m. los fines de semana. Pizzas, sándwiches y ensaladas desde las 11:30 a.m.</p>
+        </div>
+        <div>
+          <h3 class="list-h">Al llegar</h3>
+          <ul class="amen">
+            <li>Estacionamiento</li>
+            <li>Acceso para silla de ruedas</li>
+            <li>Mesas afuera</li>
+            <li>Perros bienvenidos</li>
+            <li>Wi-Fi</li>
+          </ul>
+          <a class="link" href="tel:+50769875159">+507 6987-5159</a>
+        </div>
+      </div>
+      <p class="soon"><img class="day-only" src="assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><span><b>Muy pronto, El Cangrejo.</b> Te avisamos aquí y en Instagram cuando abramos.</span></p>
+    </div>
+    <figure class="visit-photo">
+      <img src="assets/img/interior-900.webp" width="900" height="1350" alt="El salón de Gamboa Baking Co., con arcos, plantas colgantes y la barra al fondo" loading="lazy">
+    </figure>
+  </section>
+</main>
+
+<div class="chev" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="assets/img/wordmark-bone.png" width="1400" height="247" alt="Gamboa Baking Co.">
+    <p>Panadería artesanal, pizza a la leña y bar. Nacida en Gamboa, horneando en Ciudad del Saber.</p>
+  </div>
+  <nav class="foot-nav" aria-label="Pie de página">
+    <a href="#menu">Menú</a>
+    <a href="#ordenar">Ordenar</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#catering">Catering</a>
+    <a href="#historia">Historia</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <div class="foot-meta">
+    <a href="https://www.instagram.com/gamboabakingco/" rel="noopener">Instagram @gamboabakingco</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#terminos">Términos y pedidos</a>
+    <p>Precios con ITBMS incluido. © 2026 Gamboa&nbsp;Baking&nbsp;Co.</p>
+  </div>
+  <img class="foot-seal" src="assets/img/seal-bone.png" width="360" height="363" alt="">
+</footer>
+
+<nav class="tabbar" aria-label="Accesos rápidos">
+  <a href="#menu"><img class="day-only" src="assets/img/glyph-sun-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-sun-ink.png" alt="" width="64" height="64"><span>Menú</span></a>
+  <a href="#ordenar"><img class="day-only" src="assets/img/glyph-bird-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-bird-ink.png" alt="" width="64" height="64"><span>Ordenar</span></a>
+  <a href="#reservar"><img class="day-only" src="assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><span>Reservar</span></a>
+  <a href="#visitanos"><img class="day-only" src="assets/img/glyph-hut-bone.png" alt="" width="64" height="64"><img class="night-only" src="assets/img/glyph-hut-ink.png" alt="" width="64" height="64"><span>Visítanos</span></a>
+</nav>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
