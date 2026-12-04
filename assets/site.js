@@ -133,6 +133,29 @@
     syncMode();
   });
 
+  /* Phone tab bar: mark the tab of the section on screen (the last one whose top has passed 40% of the screen) */
+  var tabbar = document.querySelector('.tabbar');
+  if (tabbar) {
+    var tabs = [].slice.call(tabbar.querySelectorAll('a[href^="#"]'));
+    var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null, queued = false;
+    var spy = function () {
+      queued = false;
+      if (getComputedStyle(tabbar).display === 'none') return;
+      var line = innerHeight * 0.4, at = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) at = i; });
+      var next = at > -1 ? tabs[at] : null;
+      if (next === current) return;
+      if (current) current.removeAttribute('aria-current');
+      if (next) next.setAttribute('aria-current', 'location');
+      current = next;
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    spy();
+  }
+
   function tick() { status(); slots(); today(); }
   syncMode();
   tick();

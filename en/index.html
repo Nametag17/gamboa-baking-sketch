@@ -25,20 +25,32 @@
 <script>
   // Evening theme before first paint: ?modo= wins, then this visit's switch, then Panamá time (UTC-5).
   // The owner sets EVENING_FROM in the admin. ?hora=HH:MM previews another time (review only).
+  // Only this look's hero photo is fetched up front: both hero images are lazy, so the hidden one never downloads.
   (function () {
-    var EVENING_FROM = 17, MORNING_FROM = 5;
+    var EVENING_FROM = 17, MORNING_FROM = 5, IMG = '../assets/img/';
     var p = new URLSearchParams(location.search), q = p.get('modo');
     var s = null;
     try { s = sessionStorage.getItem('gbc-modo'); } catch (e) {}
     var f = /^(\d{1,2})/.exec(p.get('hora') || '');
     var h = f ? +f[1] : new Date(Date.now() - 5 * 3600e3).getUTCHours();
     var night = q ? q === 'noche' : s ? s === 'noche' : (h >= EVENING_FROM || h < MORNING_FROM);
-    if (night) document.documentElement.classList.add('night');
+    if (night) {
+      document.documentElement.classList.add('night');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#202020');
+    }
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high');
+    if (night) l.href = IMG + 'pizza-pull-750.webp';
+    else {
+      l.setAttribute('imagesrcset', IMG + 'garage-760.webp 760w, ' + IMG + 'garage-1400.webp 1400w');
+      l.setAttribute('imagesizes', '(max-width: 760px) calc(100vw - 40px), 540px');
+    }
+    document.head.appendChild(l);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">
 {
@@ -75,8 +87,8 @@
 
 <header class="top">
   <a class="brand" href="./" aria-label="Gamboa Baking Co., home">
-    <img class="wm day-only" src="../assets/img/wordmark-ink.png" alt="" width="1400" height="247">
-    <img class="wm night-only" src="../assets/img/wordmark-bone.png" alt="" width="1400" height="247">
+    <img class="wm day-only" src="../assets/img/wordmark-ink.webp" alt="" width="720" height="127">
+    <img class="wm night-only" src="../assets/img/wordmark-bone.webp" alt="" width="720" height="127">
   </a>
   <nav class="nav" aria-label="Main">
     <a href="#menu">Menu</a>
@@ -125,8 +137,8 @@
 
     <div class="hero-art">
       <figure class="arch">
-        <img class="day-only" src="../assets/img/garage-1400.webp" srcset="../assets/img/garage-760.webp 760w, ../assets/img/garage-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 540px" width="1400" height="1050" alt="The original garage in Gamboa: a person sitting on the hand-painted tile floor, with the ovens behind" fetchpriority="high">
-        <img class="night-only" src="../assets/img/pizza-pull-750.webp" width="750" height="1125" alt="A slice of wood-fired pizza with prosciutto and arugula" loading="lazy">
+        <img class="day-only" src="../assets/img/garage-1400.webp" srcset="../assets/img/garage-760.webp 760w, ../assets/img/garage-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 40px), 540px" width="1400" height="1050" alt="The original garage in Gamboa: a person sitting on the hand-painted tile floor, with the ovens behind" fetchpriority="high" loading="lazy">
+        <img class="night-only" src="../assets/img/pizza-pull-750.webp" width="750" height="1125" alt="A slice of wood-fired pizza with prosciutto and arugula" loading="lazy" fetchpriority="high">
         <figcaption class="tag tag-arch"><span class="day-only">Gamboa · the garage</span><span class="night-only">From the wood oven</span></figcaption>
       </figure>
       <figure class="inset">
@@ -134,22 +146,22 @@
         <img class="night-only" src="../assets/img/cocktails-640.webp" width="640" height="960" alt="Two house cocktails with fresh fruit" loading="lazy">
         <figcaption class="tag"><span class="day-only">Ciudad del Saber · today</span><span class="night-only">House cocktails</span></figcaption>
       </figure>
-      <img class="seal day-only" src="../assets/img/seal-ink.png" width="360" height="363" alt="">
-      <img class="seal night-only" src="../assets/img/seal-bone.png" width="360" height="363" alt="">
+      <img class="seal day-only" src="../assets/img/seal-ink.webp" width="280" height="282" alt="" loading="lazy">
+      <img class="seal night-only" src="../assets/img/seal-bone.webp" width="280" height="282" alt="" loading="lazy">
     </div>
   </section>
 
   <nav class="rail" aria-label="Quick links">
-    <a href="#menu"><img class="day-only" src="../assets/img/glyph-sun-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-sun-ink.png" alt="" width="64" height="64"><span><b>Menu</b><small class="day-only">Breakfast, breads and pastries</small><small class="night-only">Pizza, cocktails and wine</small></span></a>
-    <a href="#order"><img class="day-only" src="../assets/img/glyph-bird-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-bird-ink.png" alt="" width="64" height="64"><span><b>Order</b><small>Pickup or delivery</small></span></a>
-    <a href="#book"><img class="day-only" src="../assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><span><b>Book</b><small>Tables every 30 minutes</small></span></a>
-    <a href="#visit"><img class="day-only" src="../assets/img/glyph-hut-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-hut-ink.png" alt="" width="64" height="64"><span><b>Visit</b><small>Edificio 215, Ciudad del Saber</small></span></a>
+    <a href="#menu"><img class="day-only" src="../assets/img/glyph-sun-bone.webp" alt="" width="144" height="143" loading="lazy"><img class="night-only" src="../assets/img/glyph-sun-ink.webp" alt="" width="144" height="143" loading="lazy"><span><b>Menu</b><small class="day-only">Breakfast, breads and pastries</small><small class="night-only">Pizza, cocktails and wine</small></span></a>
+    <a href="#order"><img class="day-only" src="../assets/img/glyph-bird-bone.webp" alt="" width="144" height="148" loading="lazy"><img class="night-only" src="../assets/img/glyph-bird-ink.webp" alt="" width="144" height="148" loading="lazy"><span><b>Order</b><small>Pickup or delivery</small></span></a>
+    <a href="#book"><img class="day-only" src="../assets/img/glyph-arch-bone.webp" alt="" width="144" height="151" loading="lazy"><img class="night-only" src="../assets/img/glyph-arch-ink.webp" alt="" width="144" height="151" loading="lazy"><span><b>Book</b><small>Tables every 30 minutes</small></span></a>
+    <a href="#visit"><img class="day-only" src="../assets/img/glyph-hut-bone.webp" alt="" width="144" height="164" loading="lazy"><img class="night-only" src="../assets/img/glyph-hut-ink.webp" alt="" width="144" height="164" loading="lazy"><span><b>Visit</b><small>Edificio 215, Ciudad del Saber</small></span></a>
   </nav>
   <div class="chev" aria-hidden="true"></div>
 
   <section class="craft" aria-labelledby="craft-t">
     <figure class="craft-photo">
-      <img src="../assets/img/oven-team-1100.webp" srcset="../assets/img/oven-team-640.webp 640w, ../assets/img/oven-team-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 46vw" width="1100" height="1650" alt="The Gamboa team in front of the black mosaic wood-fired oven, with a tray of pastries" loading="lazy">
+      <img src="../assets/img/oven-team-1100.webp" srcset="../assets/img/oven-team-640.webp 640w, ../assets/img/oven-team-1100.webp 1100w" sizes="(max-width: 760px) calc(100vw - 40px), 46vw" width="1100" height="1650" alt="The Gamboa team in front of the black mosaic wood-fired oven, with a tray of pastries" loading="lazy">
     </figure>
     <div class="craft-copy">
       <h2 id="craft-t">Patience and craft, <em>before dawn.</em></h2>
@@ -161,8 +173,8 @@
         <li>Unbromated flour</li>
         <li>Pasture-raised eggs</li>
       </ul>
-      <img class="engraving day-only" src="../assets/img/eng-croissant-ink.png" width="480" height="280" alt="" loading="lazy">
-      <img class="engraving night-only" src="../assets/img/eng-croissant-bone.png" width="480" height="280" alt="" loading="lazy">
+      <img class="engraving day-only" src="../assets/img/eng-croissant-ink.webp" width="480" height="280" alt="" loading="lazy">
+      <img class="engraving night-only" src="../assets/img/eng-croissant-bone.webp" width="480" height="280" alt="" loading="lazy">
     </div>
   </section>
 
@@ -359,7 +371,7 @@
           <a class="link" href="tel:+50769875159">+507 6987-5159</a>
         </div>
       </div>
-      <p class="soon"><img class="day-only" src="../assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><span><b>Coming soon: El Cangrejo.</b> We’ll announce it here and on Instagram when we open.</span></p>
+      <p class="soon"><img class="day-only" src="../assets/img/glyph-arch-ink.webp" alt="" width="144" height="151" loading="lazy"><img class="night-only" src="../assets/img/glyph-arch-bone.webp" alt="" width="144" height="151" loading="lazy"><span><b>Coming soon: El Cangrejo.</b> We’ll announce it here and on Instagram when we open.</span></p>
     </div>
     <figure class="visit-photo">
       <img src="../assets/img/interior-900.webp" width="900" height="1350" alt="The Gamboa Baking Co. dining room, with arches, hanging plants and the bar at the back" loading="lazy">
@@ -370,7 +382,7 @@
 <div class="chev" aria-hidden="true"></div>
 <footer class="foot">
   <div class="foot-brand">
-    <img src="../assets/img/wordmark-bone.png" width="1400" height="247" alt="Gamboa Baking Co.">
+    <img src="../assets/img/wordmark-bone.webp" width="720" height="127" alt="Gamboa Baking Co." loading="lazy">
     <p>Artisan bakery, wood-fired pizza and bar. Born in Gamboa, baking in Ciudad del Saber.</p>
   </div>
   <nav class="foot-nav" aria-label="Footer">
@@ -387,14 +399,14 @@
     <a href="#terms">Terms and orders</a>
     <p>Prices include ITBMS. © 2026 Gamboa&nbsp;Baking&nbsp;Co.</p>
   </div>
-  <img class="foot-seal" src="../assets/img/seal-bone.png" width="360" height="363" alt="">
+  <img class="foot-seal" src="../assets/img/seal-bone.webp" width="280" height="282" alt="" loading="lazy">
 </footer>
 
 <nav class="tabbar" aria-label="Quick links">
-  <a href="#menu"><img class="day-only" src="../assets/img/glyph-sun-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-sun-ink.png" alt="" width="64" height="64"><span>Menu</span></a>
-  <a href="#order"><img class="day-only" src="../assets/img/glyph-bird-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-bird-ink.png" alt="" width="64" height="64"><span>Order</span></a>
-  <a href="#book"><img class="day-only" src="../assets/img/glyph-arch-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-arch-ink.png" alt="" width="64" height="64"><span>Book</span></a>
-  <a href="#visit"><img class="day-only" src="../assets/img/glyph-hut-bone.png" alt="" width="64" height="64"><img class="night-only" src="../assets/img/glyph-hut-ink.png" alt="" width="64" height="64"><span>Visit</span></a>
+  <a href="#menu"><img class="day-only" src="../assets/img/glyph-sun-bone.webp" alt="" width="144" height="143" loading="lazy"><img class="night-only" src="../assets/img/glyph-sun-ink.webp" alt="" width="144" height="143" loading="lazy"><span>Menu</span></a>
+  <a href="#order"><img class="day-only" src="../assets/img/glyph-bird-bone.webp" alt="" width="144" height="148" loading="lazy"><img class="night-only" src="../assets/img/glyph-bird-ink.webp" alt="" width="144" height="148" loading="lazy"><span>Order</span></a>
+  <a href="#book"><img class="day-only" src="../assets/img/glyph-arch-bone.webp" alt="" width="144" height="151" loading="lazy"><img class="night-only" src="../assets/img/glyph-arch-ink.webp" alt="" width="144" height="151" loading="lazy"><span>Book</span></a>
+  <a href="#visit"><img class="day-only" src="../assets/img/glyph-hut-bone.webp" alt="" width="144" height="164" loading="lazy"><img class="night-only" src="../assets/img/glyph-hut-ink.webp" alt="" width="144" height="164" loading="lazy"><span>Visit</span></a>
 </nav>
 
 <script src="../assets/site.js" defer></script>
